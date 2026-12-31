@@ -1,26 +1,72 @@
 # maikurokosmos.com
 
-The website is plain HTML, CSS and JavaScript. Vercel serves the folder `site/` as it is (see `vercel.json`); nothing is built there.
+Texts are MDX, performances come from the Google Sheet, and Vercel builds the site at every push. Merging into `main` updates www.maikurokosmos.com; any other branch gets a test address.
 
 | folder | what it is |
 | --- | --- |
-| `content/` | **the texts**, in the same tree as the site: `tech/`, `linguistics/`, `music/`, then their sub-folders, then the pages |
+| `content/` | **the texts**, in the same tree as the site: `tech/`, `linguistics/`, `music/`, then the folders, then the pages |
 | `src/` | the homepage (`home.html`) and the styles and scripts of the pages and windows |
 | `static/` | pictures, fonts, icons |
-| `build/` | the scripts that make the site |
-| `site/` | the finished site, made by the build. Never edit it by hand |
+| `build/` | the scripts that turn all this into `site/` |
 
-## Languages
-Each page has two files side by side: `<page>.en.html` and `<page>.zh.html`. A folder's own page is `index.en.html` and `index.zh.html`.
-Both languages end up in one page, and the button in the menu bar switches them. Old `/zh/...` addresses still work.
+## Write an article
+Put two files into a folder of `content/`: `<name>.en.mdx` and `<name>.zh.mdx`. The name becomes the address. With only one language, both versions of the site show it.
 
-## Change something
-1. Edit a file in `content/` (or `src/`).
-2. `pip install beautifulsoup4 lxml` (once), then `python3 build/build.py`
-3. Commit both the change and `site/`. A push to a branch gives a Vercel preview; the production branch is the live site.
+```mdx
+---
+title: "my first report"
+date: "2027-01-03"
+blurb: "one sentence for the lists"
+tags: ["ai", "control"]
+draft: true
+---
 
-- **Performance introductions**: `content/music/performances/introductions.json`, one entry per performance, `zh` and `en`. A blank line starts a new paragraph.
-- **New Harry Potter chapter**: its two files under `content/linguistics/readings/harry-potter/<book>/`, its line in that folder's two `index` files, an `article(...)` line in `build/pages.py`, its abstract in `build/desk.py`.
-- **New dataset page**: its two files in `content/tech/datasets/`, a card in the two `index` files there, its name in the list near the end of `build/pages.py`.
-- Performances and the introduction to Harry Potter (chapter 0) open as windows on the homepage; they have no separate page.
-- **Maikuro (pet and chat)** is hidden: `maikuro:true` in `window.KFEAT` in `src/home.html` brings it back.
+Your text, in Markdown.
+```
+
+Take `draft: true` away to show it. The folder lists, the windows, the latest posts and the homepage fill themselves.
+
+| header line | use |
+| --- | --- |
+| `abstract` | the sentence under the title in the homepage lists, instead of `blurb` |
+| `name` | a different title in lists |
+| `chip`, `order` | the yellow label, and the place in the folder's list |
+| `homepage: false`, `latest: false` | leave it out of the homepage, or of the section's latest list |
+| `chapter`, `next` | Harry Potter chapters: the number, and the title of the next one (shown in the notebook) |
+| `type`, `languages`, `original` | lyrics: `adaptation` or `original`, the languages, and the credit of the song |
+| `live` | datasets: the date follows Hugging Face |
+
+A Harry Potter chapter goes into its book's folder, such as `02-chamber-of-secrets/`.
+
+### Parts you can use in an article
+No import lines needed (old ones are ignored).
+
+```mdx
+<Compare labelLeft="English original" labelRight="Chinese translation">
+  <Row>
+    <Cell>as <Hl c="1">unDursleyish</Hl> as it was possible to be</Cell>
+    <Cell>与德思礼一家的为人处事<Hl c="1">完全不一样</Hl></Cell>
+    <Fragment slot="note">A note under both cells.</Fragment>
+  </Row>
+</Compare>
+
+<Callout type="warning" title="discontinued">A box. Types: note, tip, warning, conclusion.</Callout>
+
+<Heading level={2} id="license">a heading with a fixed address</Heading>
+
+<Figure src="/img/picture.webp" alt="what it shows" caption="a caption" />
+
+- a video <LinkTag href="https://..." />
+```
+
+Write `\{` and `\<` for these characters in normal text.
+
+## Performances
+The list is the Google Sheet (its address is in `build/content.py`), read at every deployment. It must stay shared with "anyone with the link". A change in the sheet shows after the next deployment. If Google can't be reached, the build uses `content/music/performances/sheet-copy.csv`.
+
+For an introduction, add `content/music/performances/<name>.en.mdx` and `.zh.mdx`, where the name is the English title in lowercase with `-` between words. The text replaces the description from the sheet on the performance's own page. `summary` in the header is the short line in the lists.
+
+## On your own computer
+Needs Node 22 and Python 3.9 or newer. `npm run setup` once, then `npm run dev` and open http://localhost:4321.
+
+**Maikuro (pet and chat)** is hidden: `maikuro:true` in `window.KFEAT` in `src/home.html` brings it back.

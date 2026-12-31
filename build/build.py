@@ -1,12 +1,17 @@
-"""Builds the whole site into site/:  python3 build/build.py      (needs: pip install beautifulsoup4 lxml)
-src/home.html is the homepage, content/ the texts, static/ the pictures and fonts. Never edit site/ by hand."""
-import sys,shutil,pathlib,re,subprocess
+"""Builds the whole site into site/:  npm run build      (once before: npm run setup)
+content/ holds the texts, src/home.html the homepage, static/ the pictures and fonts. site/ is made here; never edit it."""
+import sys,os,shutil,pathlib,re,subprocess
 root=pathlib.Path(__file__).resolve().parent.parent;out=root/'site'
 if out.exists():shutil.rmtree(out)
-shutil.copytree(root/'static',out);shutil.copy(root/'src/home.html',out/'index.html')
-subprocess.run([sys.executable,str(root/'build/pages.py'),str(out)],check=True)
+shutil.rmtree(root/'.build',ignore_errors=True);(root/'.build').mkdir();shutil.copytree(root/'static',out)
+ENV={**os.environ,'PYTHONPATH':str(root/'.pydeps')}
+def run(*a):
+  if subprocess.run(a,cwd=root,env=ENV).returncode:sys.exit(1)
+run('node','build/mdx.mjs','.build/pages.json')
+run(sys.executable,'build/home.py',str(out))
+run(sys.executable,'build/pages.py',str(out))
 # folders: tech.html becomes tech/index.html, and so on, as in content/
-def folder(u):return (root/'content'/u/'index.en.html').exists()
+def folder(u):return any((root/'content'/u).glob('index.*.mdx'))
 for f in list(out.rglob('*.html')):
   u=f.relative_to(out).as_posix()[:-5]
   if folder(u):(out/u).mkdir(exist_ok=True);f.rename(out/u/'index.html')

@@ -3,72 +3,56 @@ On the homepage, sections, folders and articles open as windows; the pages stay 
 DOCS={}
 G=('zh-CN','en')
 def doc(u,h,cls,ic='doc',n=None): DOCS[u]=dict(h=h,cls=cls,ic=ic,n=n)
-def shell(i,title,inner,kick='',meta='',toc_=''):
+def shell_(i,title,inner,kick='',meta='',toc_=''):
   return f'<div class="kcols{" has" if toc_ else ""}">{toc_}<div class="doc"><header>{f"""<p class="kick">{E(kick)}</p>""" if kick else ""}<h1>{E(title)}</h1>{f"""<p class="meta">{meta}</p>""" if meta else ""}</header><div class="prose"><div lang="{G[i]}">{inner}</div></div></div></div>'
-def adoc(u,sec,sel,d,desc,tg=None,kick=None,cls=''):
-  p=load(u);t=tx(p,'.art-title') if p[0].select_one('.art-title') else tx(p,'h1');o=[]
+def adoc(u,cls=''):
+  p=load(u);t=tx(p,'h1');o=[];sec=u.split('/')[0];hp=u.startswith(HP+'/');ly=bool(meta(u,'en').get('type'));d=day(u).replace('-','.')
   for i,x in enumerate(p):
-    n=clean(x.select_one(sel),('zh','en')[i]);k=kick[i] if kick else x.select_one('.art-kicker').get_text(' ',strip=True)
-    tgs='<span class="tags">'+''.join(f'<span>{E(q)}</span>' for q in tg[i])+'</span>' if tg else ''
+    n=clean(x.article,LG[i]);k=x.select_one('.art-kicker').get_text(' ',strip=True) if x.select_one('.art-kicker') else label(u.rsplit('/',1)[0],i)
+    tgs='' if hp else '<span class="tags">'+''.join(f'<span>{E(q)}</span>' for q in txt(x,'.art-tags .tag'))+'</span>'
     c='<details class="tocw"><summary>'+('目录','contents')[i]+'<i class="tw"></i></summary><ol>'+toc(n)+'</ol></details>' if n.select('h2,h3') else ''
-    o.append(shell(i,t[i],n.decode_contents(),k,f'<time>{d}</time>{tgs}',c))
-  doc(u,o,SLUG[sec]+' '+cls);return dict(n=list(t),date=d,ic='doc',file=True,doc=u,d=list(desc))
-def cards(u,c): return list(zip(*[x.select(c) for x in load(u)]))
-# datasets
-ds=[]
-for a,b in cards('tech/datasets','.ds-card'):
-  ds.append(adoc(b['href'].strip('/'),'tech','.prose',date(a.select_one('.ds-date').get_text(strip=True)),tx((a,b),'.ds-blurb'),(txt(a,'.tag'),txt(b,'.tag')),('数据集','datasets')))
-  k=b['href'].rsplit('weibo-sociolinguistics-',1)[-1]
-  if k in KD['sets']: ds[-1]['r']=k
+    o.append(shell_(i,t[i],n.decode_contents(),k,f'<time>{d}</time>{tgs}',c))
+  doc(u,o,SLUG[sec]+' '+('lyr' if ly else ''));r=dict(n=[label(u,0) if ly else t[0],label(u,1) if ly else t[1]],date=d,ic='doc',file=True,doc=u,d=both(u,'original') if ly else [short(u,0),short(u,1)])
+  if meta(u,'en').get('live'):r['r']=meta(u,'en')['live']
+  return r
 # harry potter: one folder for each book
 hp=load(HP);bk=[]
 CH0=('第0章：引言','chapter 0: introduction')
-doc(HP+'/introduction',[shell(i,('引言','introduction')[i],clean(x.select_one('.hp-intro'),('zh','en')[i]).decode_contents(),tx(hp,'h1')[i]+' · '+('第0章','chapter 0')[i]) for i,x in enumerate(hp)],'wn-ling')
-CT={d['href'].strip('/'):(c.get_text(' ',strip=True),d.get_text(' ',strip=True)) for c,d in zip(hp[0].select('.hp-chapter'),hp[1].select('.hp-chapter'))}
+doc(HP+'/introduction',[shell_(i,('引言','introduction')[i],clean(x.select_one('.hp-intro'),('zh','en')[i]).decode_contents(),tx(hp,'h1')[i]+' · '+('第0章','chapter 0')[i]) for i,x in enumerate(hp)],'wn-ling')
 for a,b in zip(hp[0].select('.hp-book'),hp[1].select('.hp-book')):
   no=int(b.select_one('.hp-no').get_text());nm=tx((a,b),'.hp-name');ch=[]
-  for c in b.select('.hp-chapter'):
-    u=c['href'].strip('/');assert u==CH,'add the new chapter: '+u;k=json.JSONDecoder().raw_decode(home,home.index('{"c": "ling"'))[0];ch.append(adoc(u,'linguistics','article',k['d'],k['s']));ch[-1]['n']=list(CT[u])
+  for u in [q for q in CHAPTERS if book(q)==no]:ch.append(adoc(u));ch[-1]['n']=[chapter(u,0),chapter(u,1)]
   bk.append(dict(n=[f'{no}. {nm[0]}',f'{no}. {nm[1]}'],d=['',''],kids=ch,e=list(tx((a,b),'.hp-empty')) if not ch else None))
 hpf=dict(n=['陪你再看一遍哈利·波特','harry potter'],d=list(tx(hp,'h1')),u=HP,kids=[dict(n=list(CH0),date='',ic='doc',file=True,doc=HP+'/introduction',d=['为什么重读这个系列','why i am rereading the series']) ]+bk)
-# lyrics
-ly=[]
-for a,b in cards('music/lyrics-attempts','.work-row'):
-  ly.append(adoc(b['href'].strip('/'),'music','article',date(a.select_one('.work-date').get_text(strip=True)),tx((a,b),'.work-original'),(txt(a,'.tag'),txt(b,'.tag')),None,'lyr'))
 # performances with their full texts
-EV=json.JSONDecoder().raw_decode(home,home.index('window.KPERF=[')+13)[0];pe=[x.select('.ev') for x in load('music')];assert len(EV)==len(pe[0])==len(pe[1])
-fixt=lambda t:t.replace('ochestra','orchestra').replace('Ochestra','Orchestra').replace('Freiren','Frieren')
-PJ=CT_/'music'/'performances'/'introductions.json' # kosmo's introductions: {"<name>": {"zh": "...", "en": "..."}}, a blank line starts a new paragraph
-INTRO=json.loads(PJ.read_text(encoding='utf-8')) if PJ.exists() else {}
-PF=['演出与活动','performances'];pk=[];seen=set()
-for v,za,ea in zip(EV,*pe):
-  sg=re.sub(r'[^a-z0-9]+','-',v['t'][1].lower()).strip('-');assert sg not in seen,sg;seen.add(sg);INTRO.setdefault(sg,{'zh':'','en':''})
-  yt=re.search(r'v=([\w-]{11})',v.get('watch') or '');ad=ea.select_one('.ev-addr');ad=ad.get_text(strip=True) if ad else '';h=[]
-  for i,x in enumerate((za,ea)):
+CV=lambda y:f'<img src="img/videos/yt{y}.webp" alt="">' if (out/f'img/videos/yt{y}.webp').exists() else ''
+PF=['演出与活动','performances'];pk=[]
+for v in PERF:
+  sg=v['slug'];yt=ytid(v['watch']);h=[]
+  for i in(0,1):
+    ad=v['addr'][i]
     rows=[(('时间','when')[i],E(' '.join(q for q in(v['d'],v['time']) if q)))]
     if v['v'][i] or ad:rows.append((('地点','where')[i],E(v['v'][i])+(f'<small>{E(ad)}</small>' if ad else '')))
     rows.append((('类型','type')[i],E(v['k'][i])))
     if v.get('more'):rows.append((('链接','link')[i],f'<a href="{E(v["more"])}" target="_blank" rel="noopener">{E(re.sub(r"^https?://(www[.])?|/.*$","",v["more"]))} ↗</a>'))
-    vid=f'<a class="kvid" href="{E(v["watch"])}" target="_blank" rel="noopener" data-yt="{yt[1]}"><img src="img/videos/yt{yt[1]}.webp" alt=""><span><i></i>{("观看录像","watch the recording")[i]}</span></a>' if yt else ''
-    intro=INTRO[sg][('zh','en')[i]].strip()
-    h.append(shell(i,v['t'][i],vid+'<dl class="kfacts">'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in rows)+'</dl>'+(''.join(f'<p>{E(q)}</p>' for q in re.split(r'\n\s*\n',intro)) if intro else f'<p>{E(fixt(x.select_one(".ev-desc").get_text(strip=True)))}</p>'),('玩点音乐 · 演出与活动','musi(k) · performances')[i]))
+    vid=f'<a class="kvid" href="{E(v["watch"])}" target="_blank" rel="noopener" data-yt="{yt}">{CV(yt)}<span><i></i>{("观看录像","watch the recording")[i]}</span></a>' if yt else ''
+    intro=v['intro'][i].strip()
+    if intro:intro=clean(BS('<div>'+intro+'</div>','lxml').div,LG[i]).decode_contents()
+    h.append(shell_(i,v['t'][i],vid+'<dl class="kfacts">'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in rows)+'</dl>'+(intro or (f'<p>{E(v["full"][i])}</p>' if v['full'][i] else '')),('玩点音乐 · 演出与活动','musi(k) · performances')[i]))
   u='music/performances/'+sg;doc(u,h,'wn-music','note')
   pk.append(dict(n=v['t'],date=v['d'],time=v['time'],v=v['v'],w=v.get('watch') or '',ic='note',file=True,doc=u,d=v['s']))
-PJ.write_text(json.dumps({k:INTRO[k] for k in INTRO},ensure_ascii=False,indent=1),encoding='utf-8')
 # about
 p=load('about');lead=tx(p,'.lead')
 def abt(i):
-  ar=''
-  for li,(u,ic) in zip(p[i].select('.about-list li'),(('tech','crt'),('linguistics','bubble'),('music','vinyl'))):
-    ar+=f'<a class="area" href="{u}.html">{PX[ic+"3"]}<b>{E(li.select_one("strong").get_text(strip=True))}</b><span>{E(li.get_text(" ",strip=True).split("：" if i==0 else ":",1)[1].strip())}</span></a>'
-  return f'<div class="kabout"><img src="img/el/me-kosmo-duck.webp" alt="{("kosmo 和鹅","kosmo and the goose")[i]}" width="859" height="900"><div><b class="nm">kosmo</b><span class="hdl">@maikurokosmos</span><p>{E(lead[i])}</p>{C["soc"]}<button type="button" class="cbtn" data-kcontact>{E(I18["nav.contact"][i])}</button></div></div><h2 class="kh">{E(tx(p,"h2")[i])}</h2><div class="areas">{ar}</div>'
+  ar=''.join(f'<a class="area" href="{u}.html">{PX[ic+"3"]}<b>{E(SEC[u][0][i])}</b><span>{E(meta(u,LG[i])["lead"])}</span></a>' for u,ic in(('tech','crt'),('linguistics','bubble'),('music','vinyl')))
+  return f'<div class="kabout"><img src="img/el/me-kosmo-duck.webp" alt="{("kosmo 和鹅","kosmo and the goose")[i]}" width="859" height="900"><div><b class="nm">kosmo</b><span class="hdl">@maikurokosmos</span><p>{E(lead[i])}</p>{C["soc"]}<button type="button" class="cbtn" data-kcontact>{E(I18["nav.contact"][i])}</button></div></div><h2 class="kh">{E(meta("about",LG[i])["areas"])}</h2><div class="areas">{ar}</div>'
 doc('about',[abt(0),abt(1)],'wn-tech','smile',list(tx(p,'h1')))
 # the folders
-KIDS={'tech/datasets':ds,'linguistics/readings':[hpf],'music/lyrics-attempts':ly}
+KIDS={'linguistics/readings':[hpf]}
 def secf(sec):
-  q=load(sec);lead=[re.sub(r'^\W*','',x.select_one('.lead').get_text().split('：' if i==0 else ':',1)[1]).strip() for i,x in enumerate(q)];k=[]
+  lead=both(sec,'lead');k=[]
   for u,t in SUBS[sec]:
-    l=list(tx(load(u),'.lead'));kids=KIDS.get(u,[]);k.append(dict(n=list(t),d=l if kids else ['',''],u=u,kids=kids,e=list(tx(load(u),'.ph-card p')) if not kids else None))
+    l=both(u,'lead');kids=KIDS.get(u,[])+[adoc(a) for a in within(u) if not a.startswith(HP+'/')];k.append(dict(n=list(t),d=l if kids else ['',''],u=u,kids=kids,e=list(tx(load(u),'.ph-card p')) if not kids else None))
   if sec=='music':k.append(dict(n=PF,d=['独唱、重唱、合唱与比赛。','solo, duet and choir performances, and competitions.'],u='music/performances',view='perf',kids=sorted(pk,key=lambda q:q['date']+q['time'],reverse=True)))
   return dict(n=list(SEC[sec][0]),ic=SEC[sec][3],d=lead,u=sec,kids=k)
 TREE={'tech':secf('tech'),'read':secf('linguistics'),'music':secf('music')}

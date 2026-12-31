@@ -1,0 +1,79 @@
+---
+title: "weibo sociolinguistics labeled posts"
+blurb: "De-identified Weibo posts from one hot topic a day, labeled by a model for stance, emotion, moral foundations and satire."
+tags: ["weibo", "sociolinguistics", "stance & emotion"]
+chip: "growing daily"
+file: "labeled_posts.md"
+order: 2
+live: labeled-posts
+latest: false
+---
+
+One row for each post: the de-identified text, the model’s labels for stance, emotion, moral foundations and satire, and a short reason. It is the core of the [weibo sociolinguistics project](/tech/datasets/weibo-sociolinguistics-project) and grows every day with one hot-search topic.
+
+<p class="btns">
+  <a class="btn btn--primary" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-labeled-posts">request access on hugging face ↗</a>
+</p>
+
+<Callout title="Access on request">
+
+This dataset contains post texts. It is for non-commercial research and education only, and the maintainer reviews every request. The form asks for your name, affiliation, country or region, project and purpose, intended outputs, and how you will store and protect the data. Questions: [info@maikurokosmos.com](mailto:info@maikurokosmos.com).
+
+</Callout>
+
+## 1. at a glance
+
+- **Size**: <Live show="posts" /> labeled posts (through <Live show="last" />).
+- **File**: one cumulative CSV, `data/labeled_posts.csv`, with 23 columns.
+- **Language**: Chinese.
+- **Labeling model**: `qwen3.7-plus`, with a versioned prompt and schema.
+- **Join key**: `record_key` (`YYYY-MM-DD::topic::NNN`); use `topic_key` to join the [topic summaries](/tech/datasets/weibo-sociolinguistics-topic-summaries).
+
+## 2. how posts are picked
+
+For each day’s topic, Weibo’s popular-post results are read in page order, up to 200 entries, then deduplicated by the original post. Gaps in the numbering are normal: records that deterministic cleaning cannot repair are discarded, and records withheld for privacy are not released.
+
+## 3. labels and their values
+
+| label | values |
+| --- | --- |
+| `validity`<br />is the post usable | `general` · `stanning_and_other_spamming` · `noise` |
+| `target_type`<br />what it is mainly about | `person` · `outfit_or_appearance` · `action` · `opinion` · `group_or_organization` · `works_or_creations` · `scenery` · `others` |
+| `stance`<br />its stance toward that target | `support` · `oppose` · `neutral` · `no_clear_stance` · `irrelevant` |
+| `emotion_category`<br />the dominant emotion | `anger` · `disgust` · `annoyance` · `like` · `sadness` · `happiness` · `fear` · `surprise` · `none` · `uncertain` |
+| `mf_main`<br />the moral foundation invoked | `care_vs_harm` · `fairness_vs_cheating` · `loyalty_vs_betrayal` · `authority_vs_subversion` · `sanctity_vs_degradation` · `liberty_vs_oppression` · `none` · `uncertain` |
+| `satire`<br />is it satirical | `yes` · `no` |
+
+Emotion has a finer level, `emotion_subtype`, and moral foundations have a direction, `mf_direction` (for example `care` or `harm`). The [earlier weibo corpus page](/tech/datasets/weibo-sociolinguistics) explains the values. For posts marked `noise`, the other labels may be empty.
+
+## 4. other fields
+
+| field | what it holds |
+| --- | --- |
+| `text` | The post text after de-identification. |
+| `main_target` | What the post is mainly directed at, as free text, de-identified. |
+| `reasoning` | The model’s short reason. |
+| `risk_score` | A score from 0 to 1 that decides which labels to check first. It is not an error probability or a statement about the author. |
+| `model` · `schema_version` · `prompt_version` · `cleaning_version` · `risk_score_version` · `labeled_at` | The model, the version of every rule, and when the post was labeled. |
+| `labeling_meta_json` | More public metadata: generation settings, runner-up labels and margins, cleaning changes, and the parts of the risk score. |
+
+## 5. de-identification
+
+Platform IDs, usernames, post links, interaction counts and media are not released. Links, emails, ID numbers, phone numbers, Weibo handles and paired hashtags in the text become `<URL>` · `<EMAIL>` · `<ID_NUMBER>` · `<PHONE>` · `@用户` · `<HASHTAG>`. Posts that mention 微信 (WeChat), 电话 (phone) or 邮箱 (email) are held back until a person decides whether to release them.
+
+## 6. limitations
+
+<Callout type="warning" title="Read before using">
+
+- These are the popular results for one topic a day, not a random sample of Weibo users or public opinion.
+- Labels, reasons and scores are automatic, with no daily human check. For how accurate they are, see the [weekly label reviews](/tech/datasets/weibo-sociolinguistics-weekly-label-reviews).
+- Distinctive wording can still be searched for. Treat every row as potentially identifiable.
+- A post being public does not mean its author agreed to bulk collection or model training.
+
+</Callout>
+
+## 7. license & removal requests
+
+Use is governed by the research use terms v1.0 in the repository: no commercial use, no redistribution of post-level text, no identifying or contacting people, and verified removal notices must be followed.
+
+Removal requests go to the [Discussions of the topic summaries](https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-topic-summaries/discussions) with only the `record_key`, or the date and topic.
