@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "site",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/zh", "destination": "/?lang=zh", "permanent": false },
+    { "source": "/zh/:path*", "destination": "/:path*?lang=zh", "permanent": false },
+    { "source": "/music/performances", "destination": "/?open=music/performances", "permanent": false },
+    { "source": "/music/performances/:name", "destination": "/?open=music/performances/:name", "permanent": false },
+    { "source": "/linguistics/readings/harry-potter/introduction", "destination": "/?open=linguistics/readings/harry-potter/introduction", "permanent": false }
+  ]
+}

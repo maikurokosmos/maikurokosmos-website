@@ -1,29 +1,15 @@
-# build output
-dist/
-# generated types
-.astro/
-
-# dependencies
+__pycache__/
 node_modules/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
+.vercel/
 
 # environment variables
 .env
-.env.production
+.env.*
 
-# macOS-specific files
 .DS_Store
-
-# jetbrains setting folder
 .idea/
 
-# design source files (keep only exported PNG/SVG in the repo)
+# design source files (keep only exported PNG/SVG/WebP in the repo)
 design/
 *.ai
 *.psd

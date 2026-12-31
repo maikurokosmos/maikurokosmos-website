@@ -1,33 +1,26 @@
-# maikurokosmos
+# maikurokosmos.com
 
-站主的个人网站，整合三个相对独立的主题板块：**技术 (Tech)**、**语言学 (Linguistics)**、**音乐 (Music)**。
+The website is plain HTML, CSS and JavaScript. Vercel serves the folder `site/` as it is (see `vercel.json`); nothing is built there.
 
-- 框架：[Astro](https://astro.build)（静态为主 + 按需交互的 Islands 架构）
-- 内容：Markdown / MDX
-- 部署：Vercel
-- 站点：www.maikurokosmos.com
+| folder | what it is |
+| --- | --- |
+| `content/` | **the texts**, in the same tree as the site: `tech/`, `linguistics/`, `music/`, then their sub-folders, then the pages |
+| `src/` | the homepage (`home.html`) and the styles and scripts of the pages and windows |
+| `static/` | pictures, fonts, icons |
+| `build/` | the scripts that make the site |
+| `site/` | the finished site, made by the build. Never edit it by hand |
 
-> 项目的核心决策、架构与约定记录在 [`CLAUDE.md`](./CLAUDE.md)，改动前请先阅读。
+## Languages
+Each page has two files side by side: `<page>.en.html` and `<page>.zh.html`. A folder's own page is `index.en.html` and `index.zh.html`.
+Both languages end up in one page, and the button in the menu bar switches them. Old `/zh/...` addresses still work.
 
-## 本地开发
+## Change something
+1. Edit a file in `content/` (or `src/`).
+2. `pip install beautifulsoup4 lxml` (once), then `python3 build/build.py`
+3. Commit both the change and `site/`. A push to a branch gives a Vercel preview; the production branch is the live site.
 
-所有命令在项目根目录运行：
-
-| 命令 | 作用 |
-| :--- | :--- |
-| `npm install` | 安装依赖 |
-| `npm run dev` | 启动本地开发服务器（`localhost:4321`） |
-| `npm run build` | 构建生产版本到 `./dist/` |
-| `npm run preview` | 本地预览构建产物 |
-
-## 目录结构
-
-```
-public/        静态资源（favicon、logo、manifest），URL 稳定
-src/
-├── pages/     每个文件 = 一个路由页面
-├── layouts/   页面骨架模板
-├── components/复用组件（Header、Footer 等）
-├── config/    站点配置（导航 / 板块数据）
-└── styles/    全局样式与设计系统
-```
+- **Performance introductions**: `content/music/performances/introductions.json`, one entry per performance, `zh` and `en`. A blank line starts a new paragraph.
+- **New Harry Potter chapter**: its two files under `content/linguistics/readings/harry-potter/<book>/`, its line in that folder's two `index` files, an `article(...)` line in `build/pages.py`, its abstract in `build/desk.py`.
+- **New dataset page**: its two files in `content/tech/datasets/`, a card in the two `index` files there, its name in the list near the end of `build/pages.py`.
+- Performances and the introduction to Harry Potter (chapter 0) open as windows on the homepage; they have no separate page.
+- **Maikuro (pet and chat)** is hidden: `maikuro:true` in `window.KFEAT` in `src/home.html` brings it back.

@@ -1,0 +1,118 @@
+<main id="main">  <section class="section" data-astro-cid-zm77yjld> <div class="container art-wrap" data-art-wrap data-astro-cid-zm77yjld> <aside class="toc" data-toc hidden data-astro-cid-zm77yjld> <p class="toc-head" data-astro-cid-zm77yjld>本页目录</p> <ul data-astro-cid-zm77yjld></ul> </aside> <article class="art-body" data-astro-cid-zm77yjld> <header class="art-head" data-astro-cid-zm77yjld> <span class="eyebrow" data-astro-cid-zm77yjld>数据集</span> <h1 data-astro-cid-zm77yjld>微博社会语言学项目</h1> <p class="art-date" data-astro-cid-zm77yjld>2026 Oct 07</p> </header> <div class="prose" data-astro-cid-zm77yjld><p><strong>微博社会语言学项目</strong>每个研究日期跟进一个微博热搜话题，研究人们如何谈论它。每天的流程在 Hugging Face 上发布为<strong>三个互相关联的数据集</strong>：话题级背景、博文级标注与人工复核，既可以单独使用，也可以拼接起来一起用。</p>
+<p style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn--ghost" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-topic-summaries" target="_blank" rel="noopener">话题总结 ↗</a><a class="btn btn--ghost" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-labeled-posts" target="_blank" rel="noopener">博文标注 ↗</a><a class="btn btn--ghost" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-weekly-label-reviews" target="_blank" rel="noopener">每周人工复核 ↗</a></p>
+<p class="note" style="font-size:0.9rem;color:var(--c-muted)">博文标注与每周人工复核涉及博文明细，需要申请权限后才能访问，申请请写信到 <a href="mailto:info@maikurokosmos.com"><a href="mailto:info@maikurokosmos.com">info@maikurokosmos.com</a></a>。</p>
+<h2 data-astro-cid-u2cn5g5h="true" class="deco-h deco-h--2"><span class="deco-h-icon" style="-webkit-mask-image: url(/icons/star-4.svg); mask-image: url(/icons/star-4.svg);" aria-hidden="true" data-astro-cid-u2cn5g5h></span><span class="deco-h-body" data-astro-cid-u2cn5g5h> <span class="deco-h-text" data-astro-cid-u2cn5g5h>1. 项目基本信息</span> <svg class="deco-h-curve" viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-u2cn5g5h> <path d="M2,3 C22,1 42,5 70,3 C98,1 124,5 154,3 C184,1 210,5 242,3 C266,1.5 286,4.5 298,3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" data-astro-cid-u2cn5g5h></path> </svg> </span> </h2>
+<ul>
+<li><strong>来源</strong>：每个研究日期选定的一个微博热搜话题，以及该话题下最多 200 条微博热门博文。</li>
+<li><strong>节奏</strong>：每日更新（第一个研究日期：2026 Sept 28），人工复核每周一次。</li>
+<li><strong>规模</strong>：目前约 8,500 条已标注博文，并在增加。</li>
+<li><strong>语言</strong>：中文。</li>
+<li><strong>关联键</strong>：博文用 <code>record_key</code>（<code>YYYY-MM-DD::话题::NNN</code>），话题用 <code>topic_key</code>（<code>YYYY-MM-DD::话题</code>）。</li>
+</ul>
+<h2 data-astro-cid-u2cn5g5h="true" class="deco-h deco-h--2"><span class="deco-h-icon" style="-webkit-mask-image: url(/icons/star-4.svg); mask-image: url(/icons/star-4.svg);" aria-hidden="true" data-astro-cid-u2cn5g5h></span><span class="deco-h-body" data-astro-cid-u2cn5g5h> <span class="deco-h-text" data-astro-cid-u2cn5g5h>2. 每天的流程</span> <svg class="deco-h-curve" viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-u2cn5g5h> <path d="M2,3 C22,1 42,5 70,3 C98,1 124,5 154,3 C184,1 210,5 242,3 C266,1.5 286,4.5 298,3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" data-astro-cid-u2cn5g5h></path> </svg> </span> </h2>
+<ol>
+<li><strong>记录当天热搜榜</strong>并抓取话题指标。</li>
+<li><strong>选定一个研究话题</strong>。</li>
+<li><strong>采集博文</strong>。按页序遍历微博的「热门」结果，去重前最多 200 条。研究日期标识的是这一批次，并不按博文发布时间筛选。</li>
+<li><strong>生成话题总结</strong>。语言模型基于最多 20 条高互动博文和最多 20 条较长博文写出话题级概述。</li>
+<li><strong>为每条博文打标</strong>。在另一个模型流程中完成，并经过确定性的校验与清洗。</li>
+<li><strong>脱敏并发布</strong>。叙事字段经过确定性的公开文本处理，把手机号、身份证号、邮箱、URL、微博用户名和成对话题标签替换为占位符。</li>
+<li><strong>每周复核</strong>。抽取一部分标签人工核对，结果单独发布。</li>
+</ol>
+<h2 data-astro-cid-u2cn5g5h="true" class="deco-h deco-h--2"><span class="deco-h-icon" style="-webkit-mask-image: url(/icons/star-4.svg); mask-image: url(/icons/star-4.svg);" aria-hidden="true" data-astro-cid-u2cn5g5h></span><span class="deco-h-body" data-astro-cid-u2cn5g5h> <span class="deco-h-text" data-astro-cid-u2cn5g5h>3. 三个数据集</span> <svg class="deco-h-curve" viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-u2cn5g5h> <path d="M2,3 C22,1 42,5 70,3 C98,1 124,5 154,3 C184,1 210,5 242,3 C266,1.5 286,4.5 298,3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" data-astro-cid-u2cn5g5h></path> </svg> </span> </h2>
+<h3 data-astro-cid-u2cn5g5h="true" class="deco-h deco-h--3"><span class="deco-h-icon" style="-webkit-mask-image: url(/icons/star-4.svg); mask-image: url(/icons/star-4.svg);" aria-hidden="true" data-astro-cid-u2cn5g5h></span><span class="deco-h-body" data-astro-cid-u2cn5g5h> <span class="deco-h-text" data-astro-cid-u2cn5g5h>话题总结</span> <svg class="deco-h-curve" viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-u2cn5g5h> <path d="M2,3 C22,1 42,5 70,3 C98,1 124,5 154,3 C184,1 210,5 242,3 C266,1.5 286,4.5 298,3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" data-astro-cid-u2cn5g5h></path> </svg> </span> </h3>
+<p>每个研究日期一行：选定的话题、微博当时显示的话题指标、由模型生成并经过脱敏的总结，以及当天打标的汇总计数。<strong>不发布单条博文正文、用户名或逐条诊断信息</strong>。以单个累计 CSV 发布，采用 <strong>CC BY 4.0</strong>。</p>
+<div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td><code>topic_key</code> · <code>date</code> · <code>topic</code> · <code>url</code></td><td>话题标识、研究日期与来源链接。</td></tr><tr><td><code>read_count</code> · <code>discuss_count</code> · <code>interact_count</code> · <code>original_count</code></td><td>抓取时微博显示的话题阅读、讨论、互动、原创数。</td></tr><tr><td><code>description</code></td><td>微博自己的话题分类（不是生成的描述）。</td></tr><tr><td><code>summary</code></td><td>模型生成、经过脱敏的话题总结。</td></tr><tr><td><code>summary_model</code> · <code>summary_prompt_version</code> · <code>summary_sampling_version</code></td><td>生成相关的元数据。</td></tr><tr><td><code>labeling_input_count</code> … <code>labeling_final_count</code></td><td>当天打标流程的汇总计数（<code>final = pass + cleaned</code>）。</td></tr><tr><td><code>labeling_discard_reason_counts_json</code></td><td>丢弃原因到数量的 JSON 映射。</td></tr></tbody></table></div>
+<p><a class="btn btn--ghost" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-topic-summaries" target="_blank" rel="noopener">在 Hugging Face 查看话题总结 ↗</a></p>
+<h3 data-astro-cid-u2cn5g5h="true" class="deco-h deco-h--3"><span class="deco-h-icon" style="-webkit-mask-image: url(/icons/star-4.svg); mask-image: url(/icons/star-4.svg);" aria-hidden="true" data-astro-cid-u2cn5g5h></span><span class="deco-h-body" data-astro-cid-u2cn5g5h> <span class="deco-h-text" data-astro-cid-u2cn5g5h>博文标注</span> <svg class="deco-h-curve" viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-u2cn5g5h> <path d="M2,3 C22,1 42,5 70,3 C98,1 124,5 154,3 C184,1 210,5 242,3 C266,1.5 286,4.5 298,3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" data-astro-cid-u2cn5g5h></path> </svg> </span> </h3>
+<p>每条博文一行，以 <code>record_key</code> 为键。每条博文带有以下结构化标签，取值沿用<a href="/zh/tech/datasets/weibo-sociolinguistics">之前微博语料库页面</a>里的标注方案。</p>
+<div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>字段</th><th>内容</th></tr></thead><tbody><tr><td><code>validity</code></td><td>博文是否可用，不可用的话原因是什么。</td></tr><tr><td><code>target_type</code></td><td>博文主要谈论或指向的对象。</td></tr><tr><td><code>stance</code></td><td>对该对象的立场。</td></tr><tr><td><code>emotion_category</code> · <code>emotion_subtype</code></td><td>主导情绪及其细分。</td></tr><tr><td><code>mf_main</code> · <code>mf_direction</code></td><td>所涉及的道德基础及其方向。</td></tr><tr><td><code>satire</code></td><td>是否带有反讽或讽刺。</td></tr><tr><td><code>risk_score</code></td><td>确定性计算的分数，用来标出可能需要复查的标签。</td></tr></tbody></table></div>
+<p><a class="btn btn--ghost" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-labeled-posts" target="_blank" rel="noopener">在 Hugging Face 查看博文标注 ↗</a></p>
+<h3 data-astro-cid-u2cn5g5h="true" class="deco-h deco-h--3"><span class="deco-h-icon" style="-webkit-mask-image: url(/icons/star-4.svg); mask-image: url(/icons/star-4.svg);" aria-hidden="true" data-astro-cid-u2cn5g5h></span><span class="deco-h-body" data-astro-cid-u2cn5g5h> <span class="deco-h-text" data-astro-cid-u2cn5g5h>每周人工复核</span> <svg class="deco-h-curve" viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-u2cn5g5h> <path d="M2,3 C22,1 42,5 70,3 C98,1 124,5 154,3 C184,1 210,5 242,3 C266,1.5 286,4.5 298,3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" data-astro-cid-u2cn5g5h></path> </svg> </span> </h3>
+<p>每周抽取一部分每日标签人工复核，判定结果发布在这里。每日发布只追加、不改写，所以复核不会去覆盖它；单独存放之后，随时可以拿模型标签和复核结果对比，标注质量也正是这样衡量的。</p>
+<p><a class="btn btn--ghost" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-weekly-label-reviews" target="_blank" rel="noopener">在 Hugging Face 查看每周人工复核 ↗</a></p>
+<h2 data-astro-cid-u2cn5g5h="true" class="deco-h deco-h--2"><span class="deco-h-icon" style="-webkit-mask-image: url(/icons/star-4.svg); mask-image: url(/icons/star-4.svg);" aria-hidden="true" data-astro-cid-u2cn5g5h></span><span class="deco-h-body" data-astro-cid-u2cn5g5h> <span class="deco-h-text" data-astro-cid-u2cn5g5h>4. 局限与负责任的使用</span> <svg class="deco-h-curve" viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-u2cn5g5h> <path d="M2,3 C22,1 42,5 70,3 C98,1 124,5 154,3 C184,1 210,5 242,3 C266,1.5 286,4.5 298,3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" data-astro-cid-u2cn5g5h></path> </svg> </span> </h2>
+<aside class="callout callout--conclusion" data-astro-cid-pyumqe5w> <p class="callout-title" data-astro-cid-pyumqe5w>使用前请先读</p> <div class="callout-body" data-astro-cid-pyumqe5w><ul>
+<li><strong>每天只有一个话题</strong>，且从热搜中选出，因此不是微博的概率抽样。</li>
+<li><strong>「热门」是微博在采集时给出的排序</strong>，并非研究者计算的全局排名；采集时间、删帖与去重都会带来偏差。</li>
+<li><strong>总结与每日标签由模型生成</strong>。需要人工核对过的标签时，请使用每周复核数据。</li>
+<li><strong>脱敏能降低风险，但不能保证匿名</strong>：谐音、emoji 拼写、图片中的文字、具辨识度的公共事件都可能漏过。请勿用于识别、画像或联系任何个人。</li>
+</ul></div> </aside>
+<h2 data-astro-cid-u2cn5g5h="true" class="deco-h deco-h--2"><span class="deco-h-icon" style="-webkit-mask-image: url(/icons/star-4.svg); mask-image: url(/icons/star-4.svg);" aria-hidden="true" data-astro-cid-u2cn5g5h></span><span class="deco-h-body" data-astro-cid-u2cn5g5h> <span class="deco-h-text" data-astro-cid-u2cn5g5h>5. 许可与署名</span> <svg class="deco-h-curve" viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-u2cn5g5h> <path d="M2,3 C22,1 42,5 70,3 C98,1 124,5 154,3 C184,1 210,5 242,3 C266,1.5 286,4.5 298,3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" data-astro-cid-u2cn5g5h></path> </svg> </span> </h2>
+<p>各数据集的许可以 Hugging Face 上的说明为准。话题总结中发布者可控的总结、标注、文档与数据库编排部分采用 <strong>CC BY 4.0</strong>，这并不重新授权第三方的微博内容。引用时请注明数据集名称、发布者 <code>maikurokosmos</code>、仓库链接、所用版本或访问日期，以及所用的行。</p>
+<h2 data-astro-cid-u2cn5g5h="true" class="deco-h deco-h--2"><span class="deco-h-icon" style="-webkit-mask-image: url(/icons/star-4.svg); mask-image: url(/icons/star-4.svg);" aria-hidden="true" data-astro-cid-u2cn5g5h></span><span class="deco-h-body" data-astro-cid-u2cn5g5h> <span class="deco-h-text" data-astro-cid-u2cn5g5h>6. 反馈与删除请求</span> <svg class="deco-h-curve" viewBox="0 0 300 6" preserveAspectRatio="none" aria-hidden="true" data-astro-cid-u2cn5g5h> <path d="M2,3 C22,1 42,5 70,3 C98,1 124,5 154,3 C184,1 210,5 242,3 C266,1.5 286,4.5 298,3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" data-astro-cid-u2cn5g5h></path> </svg> </span> </h2>
+<p>问题与删除请求请在 Hugging Face 上对应数据集的 Discussions 提出。只需提供受影响的 <code>record_key</code>（或日期与话题），请勿公开身份证件或其他敏感材料。也可以写信到 <strong><a href="mailto:info@maikurokosmos.com">info@maikurokosmos.com</a></strong>。</p></div> </article> </div> </section>  </main>
