@@ -72,14 +72,16 @@ def sheet():
   if not c.exists():c.write_bytes(fetch().encode())
   return [{k:(v or '').strip() for k,v in r.items() if k} for r in csv.DictReader(io.StringIO(c.read_text(encoding='utf-8')))]
 def fetch():
-  try:
-    t=urllib.request.urlopen(urllib.request.Request(os.environ.get('SHEET_URL',SHEET),headers={'User-Agent':'Mozilla/5.0'}),timeout=25).read().decode('utf-8-sig')
-    assert 'title_en' in t.split('\n',1)[0],'the answer is not the sheet; is it still shared with "anyone with the link"?'
-    print('performances: from the Google Sheet')
-    if not os.environ.get('VERCEL') and 'SHEET_URL' not in os.environ:COPY.write_bytes(t.encode())
-  except Exception as e:
-    print('performances: the Google Sheet could not be read, using the saved copy ->',e);t=COPY.read_text(encoding='utf-8-sig')
-  return t
+  own=os.environ.get('SHEET_URL')
+  for u in [own] if own else [SHEET,SHEET.replace('export?format=csv','gviz/tq?tqx=out:csv')]: # two ways to the same sheet
+    try:
+      t=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=25).read().decode('utf-8-sig')
+      assert 'title_en' in t.split('\n',1)[0],'the answer is not the sheet; is it still shared with "anyone with the link"?'
+      print('performances: from the Google Sheet')
+      if not own and not os.environ.get('VERCEL'):COPY.write_bytes(t.encode())
+      return t
+    except Exception as e:print('performances: the Google Sheet could not be read ->',e)
+  print('performances: using the saved copy');return COPY.read_text(encoding='utf-8-sig')
 def iso(s):
   if m:=re.fullmatch(r'(\d\d?)/(\d\d?)/(\d{4})',s):return '%s.%02d.%02d'%(m[3],int(m[1]),int(m[2]))
   if m:=re.fullmatch(r'(\d{4})-(\d\d?)-(\d\d?)',s):return '%s.%02d.%02d'%(m[1],int(m[2]),int(m[3]))
