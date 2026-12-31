@@ -1035,8 +1035,8 @@ body.wm-max{overflow:hidden}
 .lwin .stat{flex:none}
 @media (max-width:700px){.gig{grid-template-columns:54px minmax(0,1fr);}.gig .gk{grid-column:2;justify-items:start;grid-auto-flow:column;justify-content:start}}
 @media (prefers-reduced-motion:reduce){.gig .nx{animation:none}}
-/* v4.3: zh section heading drops the chrome fill + outline (CJK outlines overlap and break up); solid blue with a white offset, same as the screen titles */
-:lang(zh-CN) .wn .y-head h2.chrome{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--blue);-webkit-text-stroke:0;filter:none;text-shadow:4px 4px 0 #fff,6px 6px 0 var(--blue4)}
+/* zh "what's new": same ice fill, outline and shadow as English. The outline is built from shadows, because a text stroke breaks up where the parts of a Chinese character overlap */
+:lang(zh-CN) .wn .y-head h2.chrome{-webkit-text-stroke:0;filter:drop-shadow(1.5px 0 0 var(--blue)) drop-shadow(-1.5px 0 0 var(--blue)) drop-shadow(0 1.5px 0 var(--blue)) drop-shadow(0 -1.5px 0 var(--blue)) drop-shadow(3px 3px 0 #fff) drop-shadow(3px 3px 0 var(--blue))}
 
 /* v4.4: section heading = number | kicker / title / line, same structure in every screen; title line-height leaves room for descenders (g, y) */
 .sec-head{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"no k go" "no tt go" "no p go";gap:0 18px;align-items:center}
@@ -1194,7 +1194,7 @@ body.wm-max{overflow:hidden}
     </div>
   </div>
 </nav>
-<div class="ticker" aria-hidden="true"><div class="mq"><div data-i18n="ticker">✦ 从声音，从文字，为人而作 ✦ 欢迎光临 ✦ 本站只有浅色模式 ✦ 建议使用 1024×768 分辨率浏览 ✦</div></div><span class="ck"></span></div>
+<div class="ticker" aria-hidden="true"><div class="mq"><div data-i18n="ticker">✦ 从声音，从文字 ✦ 欢迎光临 ✦ 本站只有浅色模式 ✦ 建议使用 1024×768 分辨率浏览 ✦</div></div><span class="ck"></span></div>
 
 <header class="hero" id="top">
   <div class="in">
@@ -1353,7 +1353,6 @@ body.wm-max{overflow:hidden}
         <div class="sec-head">
           <span class="sec-no">01</span>
           <div class="sec-tt"><span class="sec-k">TECH · 科技</span><img class="sticker x-globe" src="img/stickers/globe.png" alt=""><img class="sticker x-star-mint" src="img/stickers/star-mint.png" alt=""><div class="sec-row"><h3 class="sec-t" data-i18n="nav.tech">搞点技术</h3><a class="sec-go" href="tech.html" data-i18n="s.go">进入板块</a></div></div>
-          <p data-i18n="s1.p">技术笔记和折腾记录</p>
           
         </div>
         <div class="bento b-tech">
@@ -1383,7 +1382,6 @@ body.wm-max{overflow:hidden}
         <div class="sec-head">
           <span class="sec-no">02</span>
           <div class="sec-tt"><span class="sec-k">LINGUISTICS · 语言学</span><img class="sticker x-swirl" src="img/stickers/swirl.png" alt=""><img class="sticker x-spark" src="img/stickers/spark.png" alt=""><div class="sec-row"><h3 class="sec-t" id="s2-h" data-i18n="nav.ling">学点语言</h3><a class="sec-go" href="linguistics.html" data-i18n="s.go">进入板块</a></div></div>
-          <p data-i18n="s2.p">关于词语和语言的笔记</p>
           
         </div>
         <div class="bento b-ling">
@@ -1411,7 +1409,6 @@ body.wm-max{overflow:hidden}
         <div class="sec-head">
           <span class="sec-no">03</span>
           <div class="sec-tt"><span class="sec-k">MUSIC · 音乐</span><img class="sticker x-cassette" src="img/stickers/cassette.png" alt=""><img class="sticker x-ticket" src="img/stickers/ticket.png" alt=""><img class="sticker x-note" src="img/stickers/note.png" alt=""><div class="sec-row"><h3 class="sec-t" id="s3-h" data-i18n="nav.music">玩点音乐</h3><a class="sec-go" href="music.html" data-i18n="s.go">进入板块</a></div></div>
-          <p data-i18n="s3.p">歌和声音</p>
           
         </div>
         <div class="bento b-music">
@@ -1526,16 +1523,16 @@ body.wm-max{overflow:hidden}
     me:{code:"SECTOR 00 / ABOUT",t:"关于我",p:"",tE:"About me",pE:"",date:"",cls:"c-me",line:"#E8C800"}
   };
   var I18N=window.KI18N={
-    "ticker":["✦ 从声音，从文字，为人而作 ✦ 欢迎光临 ✦ 本站只有浅色模式 ✦ 建议使用 1024×768 分辨率浏览 ✦","✦ from sounds, from text, for human ✦ welcome in ✦ light mode only ✦ best viewed at 1024×768 ✦"],
+    "ticker":["✦ 从声音，从文字 ✦ 欢迎光临 ✦ 本站只有浅色模式 ✦ 建议使用 1024×768 分辨率浏览 ✦","✦ from sound and text ✦ welcome in ✦ light mode only ✦ best viewed at 1024×768 ✦"],
     "nav.home":["网站首页","home"],"nav.tech":["搞点技术","te(k)h"],"nav.music":["玩点音乐","musi(k)"],"nav.ling":["学点语言","linguisti(k)s"],"nav.about":["关于我","about"],"nav.contact":["取得联系","contact"],
-    "slogan":["从声音\n从文字\n为人而作","from sounds\nfrom text\nfor human"],"slogan.a":["从声音，从文字，为人而作","from sounds, from text, for human"],
+    "slogan":["从声音\n从文字","from sound\nand text"],"slogan.a":["从声音，从文字","from sound and text"],
     
     
     "sec.tech":["科技","te(k)h"],"sec.music":["音乐","musi(k)"],"sec.read":["语言学","linguisti(k)s"],"sec.me":["关于我","About me"],
     "hud.go":["进入","ENTER"],"peek":["点击查看","CLICK ME"],
     
     
-    "s.go":["进入板块 →","open section →"],"s1.p":["技术笔记和折腾记录","tech notes and tinkering"],"s2.p":["关于词语和语言的笔记","notes on words and languages"],"s3.p":["歌和声音","songs and sounds"],"y.h":["最近在做什么","What's new"],"y.p":["最近更新","latest updates"],
+    "s.go":["进入板块 →","open section →"],"y.h":["最近在做什么","What's new"],"y.p":["最近更新","latest updates"],
     "w.msg":["联系我.exe","contact_me.exe"],
     "c.about":["我是 kosmo。在这里写代码、听唱片、读书，偶尔研究一下为什么有些词听起来这么可爱。","I'm kosmo. I write code, spin records and read here, and sometimes wonder why certain words sound so cute."],
     
@@ -4284,6 +4281,12 @@ html.one .b-ling .snote::before{width:78px;height:29px;margin-left:-39px;top:-16
 /* v27 */
 html.no-maikuro .smenu li:has(>[data-qqopen]),html.no-maikuro .smenu li:has(>[data-goose-chat]){display:none!important}
 .sec-row .sec-go{padding:5px 13px;font-size:13px;line-height:1.5;text-transform:lowercase}
+
+/* the section number stands on the same line as the title; Chinese characters reach a little below the baseline */
+.sec-head,:where(html) .sec-head{grid-template-areas:". k" "no tt"}
+.sec-head .sec-no{align-self:baseline;margin-top:-.6em}
+.sec-head .sec-row{align-self:baseline}
+:lang(zh-CN) .sec-head .sec-no{position:relative;top:.06em}
 </style>
 <link rel="stylesheet" href="contact.css">
 <script>if(window.KFEAT.maikuro){var ms=document.createElement("script");ms.src="maikuro.js";ms.dataset.size="150";document.body.append(ms)}</script>
