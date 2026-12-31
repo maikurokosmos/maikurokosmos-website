@@ -2,10 +2,16 @@
 import http from 'node:http';
 import {readFileSync, existsSync, statSync, createReadStream} from 'node:fs';
 import {join, normalize} from 'node:path';
+import {POST} from '../api/contact.js';
 const root = join(import.meta.dirname, '..'), site = join(root, 'site'), rules = JSON.parse(readFileSync(join(root, 'vercel.json'))).redirects, port = +process.argv[2] || 4321;
 const types = {html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', ico: 'image/x-icon', webmanifest: 'application/manifest+json'};
-http.createServer((q, r) => {
+http.createServer(async (q, r) => {
   const u = new URL(q.url, 'http://x'), go = to => { r.writeHead(307, {location: to}); r.end(); };
+  if (u.pathname === '/api/contact' && q.method === 'POST') {
+    const b = []; for await (const c of q) b.push(c);
+    const a = await POST(new Request('http://' + q.headers.host + q.url, {method: 'POST', headers: q.headers, body: Buffer.concat(b)}));
+    r.writeHead(a.status, {'content-type': 'application/json'}); return r.end(await a.text());
+  }
   let p; try { p = normalize(decodeURIComponent(u.pathname)).replaceAll('\\', '/'); } catch { p = '/404'; }
   for (const d of rules) {
     const m = new RegExp('^' + d.source.replace('/:path*', '(?:/(?<path>.*))?').replace(':name', '(?<name>[^/]+)') + '$').exec(p);

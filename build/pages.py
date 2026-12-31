@@ -50,6 +50,7 @@ def frame(path,titles,desc,task,cls,main,extra=''):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400&text=%E2%80%98%E2%80%99%E2%80%9C%E2%80%9D%E2%80%A6&display=swap">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="contact.css">
 <script>(function(){{var T={json.dumps([titles[0]+" · 打开我的小宇宙",titles[1]+" · maikurokosmos"],ensure_ascii=False).replace("</","<\\/")},s=null;try{{s=new URLSearchParams(location.search).get("lang")||localStorage.getItem("mk-lang")}}catch(e){{}}s=s||((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");window.KTITLE=T;document.documentElement.lang=s==="zh"?"zh-CN":"en";document.title=T[s==="zh"?0:1]}})()</script>
 </head>
 <body class="sub">
@@ -61,6 +62,7 @@ def frame(path,titles,desc,task,cls,main,extra=''):
 {foot.decode_contents()}
 {bar}
 {pop.decode_contents()}
+<script src="contact.js"></script>
 <script src="pages.js"></script>
 {extra}
 </body>
@@ -206,6 +208,6 @@ frame('about.html',tx(p,'h1'),tx(p,'.lead')[1],I18['nav.about'],'p-sec',main)
 frame('404.html',('页面不存在','page not found'),'Page not found.',('404.txt','404.txt'),'p-lst',f'<div class="in lst">{win("fopen",("404.txt","404.txt"),f"""<div class="soon"><img src="img/duck-h01.png" alt="" width="514" height="183"><b>{L("页面不存在","page not found")}</b><p>{L("这个地址没有内容。","there is nothing at this address.")}</p><a class="cbtn ghost" href="index.html">← {L("返回主页","back home")}</a></div>""","soonw")}</div>')
 # styles: everything the homepage has, so windows, bars and buttons stay the same
 (out/'home.css').write_text('/* taken from index.html by build/pages.py; edit src/home.html or pages.css instead */\n'+'\n'.join(re.findall(r'<style>(.*?)</style>',home,re.S)),encoding='utf-8')
-for f in('pages.css','pages.js'):(out/f).write_text((SRC/f).read_text(encoding='utf-8'),encoding='utf-8')
+for f in('pages.css','pages.js','contact.css','contact.js'):(out/f).write_text((SRC/f).read_text(encoding='utf-8'),encoding='utf-8')
 print(len(list(out.rglob('*.html'))),'pages')
 exec(compile((here/'desk.py').read_text(encoding='utf-8'),'desk.py','exec'))

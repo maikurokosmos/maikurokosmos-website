@@ -34,7 +34,7 @@
   /* contact window */
   var pop=$("#about"),last=null;
   function close(){pop.hidden=true;if(last)last.focus()}
-  all("[data-contact]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();last=sm.contains(b)?by:b;menu(false);pop.hidden=false;pop.querySelector(".cbtn").focus()})});
+  all("[data-contact]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();last=sm.contains(b)?by:b;menu(false);pop.hidden=false;KCONTACT.focus()})});
   pop.addEventListener("click",function(e){if(e.target===pop||e.target.closest("[data-close]"))close()});
   document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!pop.hidden)close();else if(!sm.hidden){menu(false);by.focus()}});
 

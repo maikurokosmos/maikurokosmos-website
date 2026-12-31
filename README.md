@@ -66,6 +66,15 @@ The list is the Google Sheet (its address is in `build/content.py`), read at eve
 
 For an introduction, add `content/music/performances/<name>.en.mdx` and `.zh.mdx`, where the name is the English title in lowercase with `-` between words. The text replaces the description from the sheet on the performance's own page. `summary` in the header is the short line in the lists.
 
+## Contact window
+The form (`src/contact.js`, `src/contact.css`) goes to `api/contact.js`, a Vercel function that sends it to info@maikurokosmos.com through [Resend](https://resend.com). It needs two things, once:
+1. In Resend, add the domain `maikurokosmos.com` and copy the DNS records it shows to where the domain is managed. Messages come from `website@maikurokosmos.com`, which needs no mailbox.
+2. In Vercel, Settings, Environment Variables: `RESEND_API_KEY` with a Resend key that can only send. Then redeploy.
+
+Without the key, the window keeps the text and offers to open it in the visitor's own mail program.
+
+Both emails are designed in `email/template.mjs`. `npm run emails` writes them to `.build/emails/`: `incoming.html` (a message as it arrives) and `reply.html` (write a reply, copy it, paste it into your mailbox). Their pictures are loaded from www.maikurokosmos.com.
+
 ## On your own computer
 Needs Node 22 and Python 3.12 or newer. `npm run setup` once, then `npm run dev` and open http://localhost:4321.
 
