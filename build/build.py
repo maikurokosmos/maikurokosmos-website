@@ -16,11 +16,11 @@ for f in list(out.rglob('*.html')):
   u=f.relative_to(out).as_posix()[:-5]
   if folder(u):(out/u).mkdir(exist_ok=True);f.rename(out/u/'index.html')
 # addresses: every link and file is written from the root of the site ("/tech/datasets"), without .html
-ICONS='''<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" href="/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+ICONS='''<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
+<link rel="icon" href="/favicon.ico?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="%s">
 <meta property="og:url" content="https://www.maikurokosmos.com%s">
