@@ -51,7 +51,7 @@ def frame(path,titles,desc,task,cls,main,extra=''):
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="contact.css">
-<script>(function(){{var T={json.dumps([titles[0]+" · 打开我的小宇宙",titles[1]+" · maikurokosmos"],ensure_ascii=False).replace("</","<\\/")},s=null;try{{s=new URLSearchParams(location.search).get("lang")||localStorage.getItem("mk-lang")}}catch(e){{}}s=s||((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");window.KTITLE=T;document.documentElement.lang=s==="zh"?"zh-CN":"en";document.title=T[s==="zh"?0:1]}})()</script>
+<script>(function(){{var T={json.dumps([titles[0]+" · maikurokosmos",titles[1]+" · maikurokosmos"],ensure_ascii=False).replace("</","<\\/")},s=null;try{{s=new URLSearchParams(location.search).get("lang")||localStorage.getItem("mk-lang")}}catch(e){{}}s=s||((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");window.KTITLE=T;document.documentElement.lang=s==="zh"?"zh-CN":"en";document.title=T[s==="zh"?0:1]}})()</script>
 </head>
 <body class="sub">
 <a class="skip" href="#main">{L("跳到正文","skip to content")}</a>
