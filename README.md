@@ -67,6 +67,6 @@ The list is the Google Sheet (its address is in `build/content.py`), read at eve
 For an introduction, add `content/music/performances/<name>.en.mdx` and `.zh.mdx`, where the name is the English title in lowercase with `-` between words. The text replaces the description from the sheet on the performance's own page. `summary` in the header is the short line in the lists.
 
 ## On your own computer
-Needs Node 22 and Python 3.9 or newer. `npm run setup` once, then `npm run dev` and open http://localhost:4321.
+Needs Node 22 and Python 3.12 or newer. `npm run setup` once, then `npm run dev` and open http://localhost:4321.
 
 **Maikuro (pet and chat)** is hidden: `maikuro:true` in `window.KFEAT` in `src/home.html` brings it back.
