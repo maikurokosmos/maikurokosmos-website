@@ -1,0 +1,73 @@
+---
+title: "weibo sociolinguistics weekly reviews"
+blurb: "A weekly sample of the model's labels checked by hand, with original and reviewed labels side by side."
+tags: ["weibo", "sociolinguistics", "human review"]
+chip: "weekly"
+file: "weekly_reviews.md"
+order: 4
+live: weekly-label-reviews
+latest: false
+---
+
+Every week a sample of the [labeled posts](/tech/datasets/weibo-sociolinguistics-labeled-posts) is checked by hand. Each row keeps the `record_key`, the post text, the model’s original labels and the reviewed labels, so you can compare them without joining two tables.
+
+<p class="btns">
+  <a class="btn btn--primary" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-weekly-label-reviews">request access on hugging face ↗</a>
+</p>
+
+<Callout title="Access on request">
+
+This dataset contains post texts, so the conditions are the same as for the labeled posts: non-commercial research and education only, with every request reviewed by the maintainer. Questions: [info@maikurokosmos.com](mailto:info@maikurokosmos.com).
+
+</Callout>
+
+## 1. at a glance
+
+- **Size**: 200 reviewed posts, reviewed through 2026.10.25.
+- **File**: one cumulative CSV, `data/weekly_reviews.csv`.
+- **Language**: Chinese.
+- **Join key**: `record_key`.
+
+## 2. how the weekly sample is drawn
+
+A normal week has 50 posts: 35 from a **random audit**, then 15 with **high uncertainty**, the ones the model was least sure about. A week with fewer than 50 published posts is reviewed in full.
+
+Accuracy uses only the random audit and the full reviews. The high-uncertainty posts were picked because they are hard, so they are reported only as the share that was changed.
+
+## 3. how accurate the labels are
+
+All reviews so far, through 2026.10.25:
+
+| label | correct / checked | accuracy |
+| --- | --- | --- |
+| validity | 100 / 140 | **71.4%** |
+| target type | 77 / 134 | **57.5%** |
+| stance | 126 / 134 | **94.0%** |
+| emotion (category + subtype) | 115 / 134 | **85.8%** |
+| moral foundation (domain + direction) | 106 / 134 | **79.1%** |
+| satire | 130 / 134 | **97.0%** |
+| **every label right** | 38 / 140 | **27.1%** |
+
+## 4. how much the hardest posts changed
+
+Share of the 60 high-uncertainty posts whose label was changed in review:
+
+| label | changed / reviewed | share |
+| --- | --- | --- |
+| validity | 38 / 60 | **63.3%** |
+| target type | 24 / 60 | **40.0%** |
+| stance | 2 / 60 | **3.3%** |
+| emotion (category + subtype) | 12 / 60 | **20.0%** |
+| moral foundation (domain + direction) | 11 / 60 | **18.3%** |
+| satire | 0 / 60 | **0.0%** |
+| **at least one change** | 58 / 60 | **96.7%** |
+
+## 5. what is left out
+
+The sampling seed, the reviewer’s identity, internal workflow state and model diagnostics are not in this dataset.
+
+## 6. limitations & license
+
+Reviews never rewrite the daily labels; the two are kept apart. Automatic de-identification cannot rule out every way of re-identifying someone, especially through indirect context or identifiers split into pieces.
+
+The license is the same as for the labeled posts, and grants no rights in third-party Weibo material.

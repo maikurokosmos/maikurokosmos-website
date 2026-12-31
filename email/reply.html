@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>write a reply</title>
+<style>
+body{margin:0;background:#F6F9FF;color:#0A2A5C;font:15px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1240px;margin:auto;padding:24px 16px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+main>*{min-width:0}h1{font-size:20px;margin:0 0 8px}p{margin:0 0 12px}
+textarea{width:100%;box-sizing:border-box;min-height:280px;font:inherit;font-size:16px;padding:10px;border:2px solid #0A58BA;color:inherit}
+button{font:700 14px/1 inherit;padding:11px 16px;border:2px solid #0A58BA;border-radius:8px;background:#fff;color:#0A58BA;cursor:pointer}
+button.main,button[aria-pressed=true]{background:#0A58BA;color:#fff}.row{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap;align-items:center}
+</style></head><body><main>
+<section><h1>write a reply</h1><p>Write here, press copy, then paste into your reply in the mailbox.</p>
+<div class="row"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></div>
+<textarea id="m" aria-label="your reply" placeholder="your reply"></textarea>
+<div class="row" style="margin-top:12px"><button type="button" class="main" id="copy">copy the email</button><span id="s" role="status"></span></div></section>
+<section id="view" aria-label="preview"></section></main>
+<script>
+/*TEMPLATE*/
+const $=s=>document.querySelector(s);let lang='en';
+function draw(){$('#view').innerHTML=reply({lang,message:$('#m').value||(lang==='zh'?'（你的回信）':'(your reply)')});document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));$('#s').textContent=''}
+$('#m').oninput=draw;document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;draw()});
+$('#copy').onclick=()=>{if(!$('#m').value.trim()){$('#s').textContent='write your reply first';$('#m').focus();return}
+  const r=document.createRange();r.selectNodeContents($('#view'));const g=getSelection();g.removeAllRanges();g.addRange(r);const ok=document.execCommand('copy');g.removeAllRanges();$('#s').textContent=ok?'copied':'could not copy: select the preview and copy it by hand'};
+draw();
+</script></body></html>

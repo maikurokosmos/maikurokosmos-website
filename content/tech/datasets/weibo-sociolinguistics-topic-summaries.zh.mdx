@@ -1,0 +1,65 @@
+---
+title: "微博社会语言学：话题总结"
+blurb: "每天一个热搜话题：模型写的总结，加上热度数据和标注数量。"
+tags: ["微博", "社会语言学", "话题总结"]
+chip: "每日增长"
+file: "话题总结.md"
+order: 3
+live: topic-summaries
+latest: false
+---
+
+每个研究日期一行：当天选定的微博话题、微博当时显示的热度、一段由模型写成的话题总结，以及当天打标的数量。它是[微博社会语言学项目](/zh/tech/datasets/weibo-sociolinguistics-project)三个数据集里唯一可以直接下载的，不包含任何单条博文。
+
+<p class="btns">
+  <a class="btn btn--primary" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-topic-summaries">在 Hugging Face 打开 ↗</a>
+</p>
+
+## 1. 基本信息
+
+- **规模**：<Live show="topics" /> 行，每天一个话题（截至 <Live show="last" />）。
+- **文件**：一个累计 CSV，`data/topic_summaries.csv`，共 24 列。
+- **语言**：中文。
+- **许可**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，无需申请。
+- **关联键**：`topic_key`，可以和[标注帖子](/zh/tech/datasets/weibo-sociolinguistics-labeled-posts)拼接。
+
+## 2. 总结是怎么来的
+
+流程先记录当天的热搜榜和话题热度，选定一个研究话题，再按页序读取微博的「热门」结果，去重前最多 200 条。研究日期标识的是这一批次，并不按博文的发布时间筛选。
+
+写总结时，模型最多读 20 条高互动博文，再加最多 20 条较长的博文，两组不重复。博文的标签在另一个流程里单独生成，这里只保留汇总数量。
+
+## 3. 每一行有什么
+
+| 字段 | 内容 |
+| --- | --- |
+| `topic_key` · `date` · `topic` · `url` | 话题标识、研究日期、话题文字与来源链接。 |
+| `selected_at` · `metrics_captured_at` | 选定话题、抓取热度的时间（UTC）。 |
+| `read_count` · `discuss_count` · `interact_count` · `original_count` | 抓取时微博显示的阅读、讨论、互动、原创数。 |
+| `description` | 微博自己的话题分类，不是生成的描述。 |
+| `summary` · `summary_generated_at` | 模型生成并脱敏的话题总结，及其生成时间。 |
+| `summary_model` · `summary_prompt_version` · `summary_sampling_version` | 所用的模型、提示词版本和抽样规则版本。 |
+| `engagement_sample_count` · `longest_text_sample_count` | 写总结时用到的高互动博文数和较长博文数。 |
+| `labeling_input_count` · `labeling_pass_count` · `labeling_cleaned_count` · `labeling_discarded_count` · `labeling_final_count` | 当天打标的数量：输入、直接通过、清洗后通过、丢弃、最终可用。 |
+| `labeling_discard_reason_counts_json` | 每种丢弃原因的数量。 |
+
+## 4. 没有包含的内容
+
+博文正文、用户名和用户 ID、博文链接、单条互动数、逐条标签与理由，都不在这个数据集里。
+
+## 5. 局限
+
+<Callout type="warning" title="使用前请先读">
+
+- 每天只有一个话题，所以它不是微博的概率抽样，也不能代表总体舆情。
+- 「热门」是微博在采集时给出的排序，并非研究者计算的排名。
+- 总结由模型生成，可能不完整、不准确，或过于自信。
+- 脱敏能降低风险，但不能保证匿名。请勿用于识别、画像或联系任何个人。
+
+</Callout>
+
+## 6. 许可、引用与删除请求
+
+发布者可控的总结、标注、文档与编排采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，这并不重新授权第三方的微博内容。引用时请注明数据集名称、发布者 `maikurokosmos`、仓库链接、版本或访问日期，以及所用的行。
+
+删除请求可以在 [Hugging Face 的 Discussions](https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-topic-summaries/discussions) 提出，只需写明日期和话题；也可以写信到 [info@maikurokosmos.com](mailto:info@maikurokosmos.com)。请勿公开身份证件等敏感材料。

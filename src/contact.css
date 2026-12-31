@@ -1,0 +1,28 @@
+/* contact window */
+.contact.popwin{width:min(540px,100%);outline:0}
+.contact form[hidden],.contact .cdone[hidden]{display:none}
+.contact form{gap:11px}
+.contact label,.contact legend,.contact .cto{font:12px/1.5 var(--f-pxzh);color:var(--blue);-webkit-font-smoothing:none}
+.contact .cto{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-bottom:9px;border-bottom:2px dotted var(--blue3)}
+.contact .cto b{font:700 14px var(--f-mono);color:var(--ink);overflow-wrap:anywhere}
+.contact input,.contact textarea{width:100%;box-sizing:border-box}
+.contact textarea{line-height:1.6;resize:vertical}
+.contact fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:7px}
+.contact legend{padding:0;margin-bottom:4px}
+.contact .ctopic{position:relative;display:block;cursor:pointer}
+.contact .ctopic input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.contact .ctopic>span{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:2px solid var(--blue);border-radius:999px;background:var(--white);color:var(--ink);font:500 13px/1.4 var(--f-body);-webkit-font-smoothing:auto}
+.contact .ctopic img,.contact .cdone img{image-rendering:pixelated}
+.contact .ctopic:hover>span{background:var(--sky)}
+.contact .ctopic input:checked+span{background:var(--c);box-shadow:0 2px 0 var(--blue)}
+.contact .ctopic input:focus-visible+span{outline:2px dashed var(--mag);outline-offset:2px}
+.ctopic.tech{--c:var(--ice)}.ctopic.linguistics{--c:#FFF3A0}.ctopic.music{--c:var(--pink2)}.ctopic.others{--c:#E6DBFF}
+.contact .ctrap{position:absolute;left:-9999px}
+.contact .acts{padding-bottom:4px}
+.contact .cstat{margin:0;font:13px/1.5 var(--f-body);-webkit-font-smoothing:auto;min-width:0}
+.contact .cstat.bad{color:#B0106F}.contact .cstat a{color:var(--blue)}
+.contact .acts .cbtn{flex:none;margin-left:auto}.contact .cbtn[disabled]{opacity:.6;cursor:default}
+.contact .cdone{display:grid;justify-items:center;text-align:center;gap:14px;padding:26px 10px;outline:0;overflow-wrap:anywhere}
+.contact .cdone p{margin:0;font-size:14px;line-height:1.8}.contact .cdone b{font-size:18px}
+/* 16px keeps iPhones from zooming in */
+@media (max-width:760px){.contact input,.contact textarea{font-size:16px}.contact .bd{padding:14px}}

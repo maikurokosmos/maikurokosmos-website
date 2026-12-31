@@ -1,0 +1,65 @@
+---
+title: "weibo sociolinguistics topic summaries"
+blurb: "One trending Weibo topic a day, with a model-written summary, its reach and its labeling counts."
+tags: ["weibo", "sociolinguistics", "topic summaries"]
+chip: "growing daily"
+file: "topic_summaries.md"
+order: 3
+live: topic-summaries
+latest: false
+---
+
+One row for each research date: the Weibo topic picked that day, the reach Weibo displayed for it, a summary written by a model, and how many posts were labeled. Of the three datasets in the [weibo sociolinguistics project](/tech/datasets/weibo-sociolinguistics-project), it is the one anyone can download directly. It holds no individual posts.
+
+<p class="btns">
+  <a class="btn btn--primary" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-topic-summaries">open on hugging face ↗</a>
+</p>
+
+## 1. at a glance
+
+- **Size**: <Live show="topics" /> rows, one topic a day (through <Live show="last" />).
+- **File**: one cumulative CSV, `data/topic_summaries.csv`, with 24 columns.
+- **Language**: Chinese.
+- **License**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), no application needed.
+- **Join key**: `topic_key`, shared with the [labeled posts](/tech/datasets/weibo-sociolinguistics-labeled-posts).
+
+## 2. how a summary is made
+
+The workflow records the day’s hot-search list and topic metrics, picks one research topic, then reads Weibo’s popular-post results in page order, up to 200 entries before deduplication. The research date names the batch; it does not filter posts by publication time.
+
+The model reads up to 20 high-interaction posts plus up to 20 longer posts, with no overlap. Labels for the posts are made in a separate run, and only their counts appear here.
+
+## 3. what each row holds
+
+| field | what it holds |
+| --- | --- |
+| `topic_key` · `date` · `topic` · `url` | Topic identity, research date, topic text and source URL. |
+| `selected_at` · `metrics_captured_at` | When the topic was picked and its metrics captured (UTC). |
+| `read_count` · `discuss_count` · `interact_count` · `original_count` | Reads, discussions, interactions and original posts, as Weibo displayed them. |
+| `description` | Weibo’s own topic category, not a generated description. |
+| `summary` · `summary_generated_at` | The model-written, de-identified summary and when it was made. |
+| `summary_model` · `summary_prompt_version` · `summary_sampling_version` | The model, prompt version and sampling rule used. |
+| `engagement_sample_count` · `longest_text_sample_count` | How many high-interaction and longer posts the summary is based on. |
+| `labeling_input_count` · `labeling_pass_count` · `labeling_cleaned_count` · `labeling_discarded_count` · `labeling_final_count` | The day’s labeling counts: input, passed, passed after cleaning, discarded, usable. |
+| `labeling_discard_reason_counts_json` | How many posts were discarded for each reason. |
+
+## 4. what is left out
+
+Post texts, usernames and user IDs, post links, interaction counts of single posts, and labels or reasons for single posts are not in this dataset.
+
+## 5. limitations
+
+<Callout type="warning" title="Read before using">
+
+- One topic per day, so this is not a probability sample of Weibo or a picture of public opinion.
+- “Popular” is Weibo’s own ordering at collection time, not a ranking computed by the researcher.
+- Summaries are model-generated and may be incomplete, inaccurate or overconfident.
+- De-identification reduces risk but does not guarantee anonymity. Please don’t use the data to identify, profile or contact individuals.
+
+</Callout>
+
+## 6. license, citation & removal requests
+
+The publisher-controlled summaries, annotations, documentation and arrangement are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This does not relicense third-party Weibo material. When citing, give the dataset title, the publisher handle `maikurokosmos`, the repository URL, the revision or access date, and the rows you used.
+
+Removal requests go to the [Discussions on Hugging Face](https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-topic-summaries/discussions) with only the date and topic, or by mail to [info@maikurokosmos.com](mailto:info@maikurokosmos.com). Please never post identity documents or other sensitive evidence.

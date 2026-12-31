@@ -1,0 +1,79 @@
+---
+title: "微博社会语言学：标注帖子"
+blurb: "每天热门话题下的微博正文（已去标识化），由模型标注立场、情绪、道德基础和反讽。"
+tags: ["微博", "社会语言学", "立场与情绪"]
+chip: "每日增长"
+file: "标注帖子.md"
+order: 2
+live: labeled-posts
+latest: false
+---
+
+每条博文一行：去标识化后的正文，加上模型给出的立场、情绪、道德基础、反讽等标签和一句简短的理由。它是[微博社会语言学项目](/zh/tech/datasets/weibo-sociolinguistics-project)的主体，每天随一个热搜话题增长。
+
+<p class="btns">
+  <a class="btn btn--primary" href="https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-labeled-posts">在 Hugging Face 申请访问 ↗</a>
+</p>
+
+<Callout title="需要申请">
+
+这个数据集含有博文正文，仅限非商业的研究和教育用途，每份申请由维护者逐一审核。申请表会询问姓名、所属机构、国家或地区、研究项目与目的、预期产出，以及数据的保存和安全方案。有问题请写信到 [info@maikurokosmos.com](mailto:info@maikurokosmos.com)。
+
+</Callout>
+
+## 1. 基本信息
+
+- **规模**：<Live show="posts" /> 条已标注博文（截至 <Live show="last" />）。
+- **文件**：一个累计 CSV，`data/labeled_posts.csv`，共 23 列。
+- **语言**：中文。
+- **标注模型**：`qwen3.7-plus`，提示词与标签体系都有版本号。
+- **关联键**：`record_key`（`YYYY-MM-DD::话题::NNN`）；用 `topic_key` 可以和[话题总结](/zh/tech/datasets/weibo-sociolinguistics-topic-summaries)拼接。
+
+## 2. 博文是怎么选的
+
+每天选定一个话题，按页序读取微博的「热门」结果，最多 200 条，再按原博文去重。编号中间会有空缺：无法通过确定性清洗修复的记录会被丢弃，因隐私原因未放行的记录也不会发布。
+
+## 3. 标签和取值
+
+| 标签 | 取值 |
+| --- | --- |
+| `validity`<br />博文是否可用 | `general` · `stanning_and_other_spamming` · `noise` |
+| `target_type`<br />博文主要指向什么 | `person` · `outfit_or_appearance` · `action` · `opinion` · `group_or_organization` · `works_or_creations` · `scenery` · `others` |
+| `stance`<br />对该对象的立场 | `support` · `oppose` · `neutral` · `no_clear_stance` · `irrelevant` |
+| `emotion_category`<br />主导情绪 | `anger` · `disgust` · `annoyance` · `like` · `sadness` · `happiness` · `fear` · `surprise` · `none` · `uncertain` |
+| `mf_main`<br />涉及的道德基础 | `care_vs_harm` · `fairness_vs_cheating` · `loyalty_vs_betrayal` · `authority_vs_subversion` · `sanctity_vs_degradation` · `liberty_vs_oppression` · `none` · `uncertain` |
+| `satire`<br />是否反讽 | `yes` · `no` |
+
+情绪还有更细的一层 `emotion_subtype`，道德基础还有方向 `mf_direction`（例如 `care` 或 `harm`）。各个取值的说明见[之前的微博语料库页面](/zh/tech/datasets/weibo-sociolinguistics)。标为 `noise` 的博文，其他标签可能为空。
+
+## 4. 其他字段
+
+| 字段 | 内容 |
+| --- | --- |
+| `text` | 经过去标识化处理的博文正文。 |
+| `main_target` | 博文主要指向的对象，自由文本，已去标识化。 |
+| `reasoning` | 模型给出的简短理由。 |
+| `risk_score` | 0 到 1 的分数，用来决定优先复查哪些标签。它不是出错概率，也不是对作者的评价。 |
+| `model` · `schema_version` · `prompt_version` · `cleaning_version` · `risk_score_version` · `labeled_at` | 所用的模型、各个规则的版本，以及打标时间。 |
+| `labeling_meta_json` | 更完整的公开元数据：生成参数、各标签的次选项与差距、清洗记录、风险分数的组成。 |
+
+## 5. 去标识化
+
+平台 ID、用户名、博文链接、互动数和媒体文件都不发布。正文里的链接、邮箱、身份证号、手机号、微博用户名和成对话题标签会换成 `<URL>` · `<EMAIL>` · `<ID_NUMBER>` · `<PHONE>` · `@用户` · `<HASHTAG>`。提到「微信」「电话」「邮箱」的博文会先留下，人工决定后才发布。
+
+## 6. 局限
+
+<Callout type="warning" title="使用前请先读">
+
+- 这是每天一个话题的热门结果，不是微博用户或舆论的随机样本。
+- 标签、理由和分数都由模型自动生成，没有逐日人工裁定。标签有多准，见[每周人工复核](/zh/tech/datasets/weibo-sociolinguistics-weekly-label-reviews)。
+- 独特的措辞仍可能被搜索到原文。请把每一行都当作可能识别到个人的数据来对待。
+- 公开发布不等于作者同意自己的内容被批量汇编或用于训练模型。
+
+</Callout>
+
+## 7. 许可与删除请求
+
+使用受仓库里的研究使用条款 v1.0 约束：不得商用，不得转发博文明细，不得识别或联系个人，并须配合核实后的删除通知。
+
+删除请求请在[话题总结仓库的 Discussions](https://huggingface.co/datasets/maikurokosmos/weibo-sociolinguistics-topic-summaries/discussions) 提出，只需写明 `record_key`，或日期和话题。

@@ -1,28 +1,22 @@
 {
   "name": "maikurokosmos-website",
+  "private": true,
   "type": "module",
-  "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "setup": "sh build/setup.sh",
+    "build": "python3 build/build.py",
+    "dev": "python3 build/build.py && node build/serve.mjs",
+    "emails": "node build/emails.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^6.0.3",
-    "@fontsource-variable/noto-sans": "^5.2.10",
-    "@fontsource-variable/unbounded": "^5.2.8",
-    "@fontsource/noto-sans-sc": "^5.2.9",
-    "@iconify-json/simple-icons": "^1.2.86",
-    "astro": "^6.4.4",
-    "astro-icon": "^1.1.5",
-    "misans-vf-4web": "^1.1.1",
-    "papaparse": "^5.5.3"
-  },
-  "devDependencies": {
-    "@types/papaparse": "^5.5.2"
+    "@mdx-js/mdx": "3.2.0",
+    "preact": "11.3.0",
+    "preact-render-to-string": "6.8.4",
+    "remark-gfm": "^4.0.0",
+    "remark-smartypants": "3.1.0",
+    "yaml": "^2.6.0"
   }
 }
