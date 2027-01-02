@@ -8,6 +8,7 @@ Texts are MDX, performances come from the Google Sheet, and Vercel builds the si
 | `src/` | the homepage (`home.html`) and the styles and scripts of the pages and windows |
 | `static/` | pictures, fonts, icons |
 | `build/` | the scripts that turn all this into `site/` |
+| `podcast/` | the podcast covers (3000x3000), English and Chinese; not on the website yet |
 
 ## Write an article
 Put two files into a folder of `content/`: `<name>.en.mdx` and `<name>.zh.mdx`. The name becomes the address. With only one language, both versions of the site show it.
